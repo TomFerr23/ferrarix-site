@@ -1,0 +1,324 @@
+---
+---
+
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-out">
+  <div class="absolute inset-0 backdrop-blur-xl transition-all duration-500" id="nav-bg"></div>
+  <div class="relative max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo + name -->
+    <a href="/" class="flex items-center gap-2.5 group">
+      <svg viewBox="0 0 110 150" width="20" height="27" fill="none" xmlns="http://www.w3.org/2000/svg" class="nav-logo transition-all duration-300 group-hover:scale-110">
+        <path d="M11 11V139" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        <path d="M11 11H99" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        <path d="M11 71H75" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="11" cy="11" r="11" fill="currentColor"/>
+        <circle cx="99" cy="11" r="11" fill="currentColor"/>
+        <circle cx="11" cy="71" r="11" fill="currentColor"/>
+        <circle cx="75" cy="71" r="11" fill="currentColor"/>
+        <circle cx="11" cy="139" r="11" fill="currentColor"/>
+      </svg>
+      <span class="text-[13px] font-bold tracking-[0.18em] uppercase group-hover:tracking-[0.24em] transition-all duration-300">
+        Ferrarix
+      </span>
+    </a>
+
+    <!-- Desktop nav links -->
+    <div class="hidden md:flex items-center gap-1">
+      <a href="#services" class="nav-link relative px-4 py-2 text-[13px] font-medium tracking-wide transition-all duration-300">
+        Services
+        <span class="nav-underline"></span>
+      </a>
+      <a href="#about" class="nav-link relative px-4 py-2 text-[13px] font-medium tracking-wide transition-all duration-300">
+        About
+        <span class="nav-underline"></span>
+      </a>
+      <a href="#process" class="nav-link relative px-4 py-2 text-[13px] font-medium tracking-wide transition-all duration-300">
+        Process
+        <span class="nav-underline"></span>
+      </a>
+      <div class="ml-4">
+        <a href="#contact" class="nav-cta relative inline-flex items-center gap-2 px-5 py-2 text-[13px] font-semibold tracking-wide rounded-full transition-all duration-300">
+          Let's talk
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-0.5">
+            <path d="M3 8h10M9 4l4 4-4 4"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="mobile-menu-btn" class="md:hidden relative w-8 h-8 flex items-center justify-center" aria-label="Menu">
+      <span class="hamburger-line hamburger-top"></span>
+      <span class="hamburger-line hamburger-bottom"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden mobile-menu-closed">
+    <div class="relative px-6 pb-8 pt-2 flex flex-col gap-1">
+      <a href="#services" class="mobile-nav-link text-lg font-semibold py-3 border-b border-current/[0.06] transition-colors">Services</a>
+      <a href="#about" class="mobile-nav-link text-lg font-semibold py-3 border-b border-current/[0.06] transition-colors">About</a>
+      <a href="#process" class="mobile-nav-link text-lg font-semibold py-3 border-b border-current/[0.06] transition-colors">Process</a>
+      <a href="#contact" class="mt-4 inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue text-white text-sm font-semibold tracking-wide rounded-full">
+        Let's talk
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h10M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('main-nav')!;
+  const navBg = document.getElementById('nav-bg')!;
+  const mobileBtn = document.getElementById('mobile-menu-btn')!;
+  const mobileMenu = document.getElementById('mobile-menu')!;
+  let lastScrollY = 0;
+  let scrollUpAccum = 0;
+  let isHidden = false;
+  let currentTheme = 'light';
+  let menuOpen = false;
+  const SCROLL_UP_THRESHOLD = 50;
+
+  // Mobile menu toggle
+  mobileBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      mobileMenu.classList.remove('mobile-menu-closed');
+      mobileMenu.classList.add('mobile-menu-open');
+      mobileBtn.classList.add('hamburger-active');
+    } else {
+      mobileMenu.classList.add('mobile-menu-closed');
+      mobileMenu.classList.remove('mobile-menu-open');
+      mobileBtn.classList.remove('hamburger-active');
+    }
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.add('mobile-menu-closed');
+      mobileMenu.classList.remove('mobile-menu-open');
+      mobileBtn.classList.remove('hamburger-active');
+    });
+  });
+
+  // Section ranges for dark detection
+  let sectionRanges: { top: number; bottom: number; dark: boolean }[] = [];
+
+  function buildSectionRanges() {
+    sectionRanges = Array.from(document.querySelectorAll('section, footer')).map((el) => {
+      const rect = el.getBoundingClientRect();
+      return {
+        top: rect.top + window.scrollY,
+        bottom: rect.top + window.scrollY + rect.height,
+        dark: el.classList.contains('bg-navy'),
+      };
+    });
+  }
+  buildSectionRanges();
+  window.addEventListener('resize', buildSectionRanges);
+
+  function detectDarkBackground(): boolean {
+    const start = window.scrollY;
+    const end = window.scrollY + 200;
+    let darkCoverage = 0;
+    let lightCoverage = 0;
+    for (const s of sectionRanges) {
+      const overlapStart = Math.max(start, s.top);
+      const overlapEnd = Math.min(end, s.bottom);
+      if (overlapEnd > overlapStart) {
+        const coverage = overlapEnd - overlapStart;
+        if (s.dark) darkCoverage += coverage;
+        else lightCoverage += coverage;
+      }
+    }
+    const total = darkCoverage + lightCoverage;
+    return total > 0 && darkCoverage / total > 0.3;
+  }
+
+  function setTheme(theme: 'light' | 'dark') {
+    if (theme === currentTheme) return;
+    currentTheme = theme;
+    if (theme === 'dark') {
+      nav.classList.add('nav-on-dark');
+      nav.classList.remove('nav-on-light');
+    } else {
+      nav.classList.remove('nav-on-dark');
+      nav.classList.add('nav-on-light');
+    }
+  }
+
+  function updateNav() {
+    const scrollY = window.scrollY;
+    const delta = scrollY - lastScrollY;
+
+    if (scrollY > 40) {
+      navBg.classList.add('nav-bg-visible');
+      navBg.classList.remove('nav-bg-hidden');
+    } else {
+      navBg.classList.add('nav-bg-hidden');
+      navBg.classList.remove('nav-bg-visible');
+    }
+
+    const onDark = detectDarkBackground();
+    setTheme(onDark ? 'dark' : 'light');
+
+    if (!menuOpen) {
+      if (delta > 0 && scrollY > 80) {
+        scrollUpAccum = 0;
+        if (!isHidden) {
+          isHidden = true;
+          nav.style.transform = 'translateY(-100%)';
+        }
+      } else if (delta < 0) {
+        scrollUpAccum += Math.abs(delta);
+        if (scrollUpAccum >= SCROLL_UP_THRESHOLD && isHidden) {
+          isHidden = false;
+          nav.style.transform = 'translateY(0)';
+        }
+      }
+    }
+
+    if (scrollY <= 10) {
+      isHidden = false;
+      nav.style.transform = 'translateY(0)';
+      scrollUpAccum = 0;
+    }
+
+    lastScrollY = scrollY;
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+  nav.classList.add('nav-on-light');
+  updateNav();
+</script>
+
+<style>
+  /* Background states */
+  #nav-bg {
+    opacity: 0;
+    border-bottom: 1px solid transparent;
+  }
+  .nav-bg-visible {
+    opacity: 1 !important;
+  }
+  .nav-bg-hidden {
+    opacity: 0 !important;
+  }
+
+  /* Light theme */
+  .nav-on-light {
+    color: #0F172A;
+  }
+  .nav-on-light #nav-bg {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(15, 23, 42, 0.06);
+  }
+  .nav-on-light .nav-link {
+    color: rgba(15, 23, 42, 0.45);
+  }
+  .nav-on-light .nav-link:hover {
+    color: #0F172A;
+  }
+  .nav-on-light .nav-underline {
+    background: #0F172A;
+  }
+  .nav-on-light .nav-cta {
+    background: #0F172A;
+    color: white;
+  }
+  .nav-on-light .nav-cta:hover {
+    background: #1E293B;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+  }
+  .nav-on-light .hamburger-line {
+    background: #0F172A;
+  }
+  .nav-on-light .mobile-nav-link {
+    color: rgba(15, 23, 42, 0.7);
+  }
+
+  /* Dark theme */
+  .nav-on-dark {
+    color: white;
+  }
+  .nav-on-dark #nav-bg {
+    background: rgba(15, 23, 42, 0.88);
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+  .nav-on-dark .nav-link {
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .nav-on-dark .nav-link:hover {
+    color: white;
+  }
+  .nav-on-dark .nav-underline {
+    background: white;
+  }
+  .nav-on-dark .nav-cta {
+    background: #2563EB;
+    color: white;
+  }
+  .nav-on-dark .nav-cta:hover {
+    background: #3B82F6;
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+  }
+  .nav-on-dark .hamburger-line {
+    background: white;
+  }
+  .nav-on-dark .mobile-nav-link {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Nav link hover underline */
+  .nav-underline {
+    position: absolute;
+    bottom: 2px;
+    left: 16px;
+    right: 16px;
+    height: 1.5px;
+    border-radius: 1px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-link:hover .nav-underline {
+    transform: scaleX(1);
+  }
+
+  /* Hamburger */
+  .hamburger-line {
+    position: absolute;
+    width: 18px;
+    height: 1.5px;
+    border-radius: 1px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hamburger-top {
+    transform: translateY(-3px);
+  }
+  .hamburger-bottom {
+    transform: translateY(3px);
+  }
+  .hamburger-active .hamburger-top {
+    transform: translateY(0) rotate(45deg);
+  }
+  .hamburger-active .hamburger-bottom {
+    transform: translateY(0) rotate(-45deg);
+  }
+
+  /* Mobile menu */
+  .mobile-menu-closed {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.2s ease;
+  }
+  .mobile-menu-open {
+    max-height: 400px;
+    opacity: 1;
+    transition: max-height 0.4s ease, opacity 0.3s ease 0.1s;
+  }
+</style>

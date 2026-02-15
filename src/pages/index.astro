@@ -1,0 +1,551 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Logo from '../components/Logo.astro';
+import NetworkAnimation from '../components/NetworkAnimation';
+import AnimatedCounter from '../components/AnimatedCounter';
+import GrowthChart from '../components/GrowthChart';
+import RadarChart from '../components/RadarChart';
+---
+
+<Layout title="Ferrarix — Digital Agency">
+
+  <Nav />
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  HERO                                       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative w-full h-screen bg-white overflow-hidden">
+    <div class="absolute inset-0">
+      <NetworkAnimation client:load />
+    </div>
+
+    <!-- Radial glow behind text -->
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.5) 50%, transparent 80%)"></div>
+
+    <div class="relative z-10 h-full flex flex-col items-center justify-center px-6">
+      <div class="flex flex-col items-center text-center max-w-3xl">
+
+        <!-- Badge -->
+        <div class="mb-8 opacity-0 animate-[fadeIn_0.8s_0.2s_ease_forwards]">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-navy/10 text-[11px] font-semibold tracking-[0.15em] uppercase text-navy-400" style="animation: badgePulse 3s ease infinite;">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue animate-pulse"></span>
+            Digital Agency · Est. 2024
+          </span>
+        </div>
+
+        <div class="mb-6 opacity-0 animate-[fadeIn_0.8s_0.3s_ease_forwards]">
+          <Logo variant="dark" size={56} />
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-navy leading-[1.05] mb-6 opacity-0 animate-[fadeIn_1s_0.5s_ease_forwards]">
+          We build digital products<br/>
+          <span class="text-shimmer">that grow business</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-navy-400 font-normal max-w-xl leading-relaxed mb-10 opacity-0 animate-[fadeIn_1s_0.7s_ease_forwards]">
+          From branding to Shopify stores, web apps to AI automation — we design, build, and scale what matters.
+        </p>
+
+        <div class="flex gap-4 opacity-0 animate-[fadeIn_1s_0.9s_ease_forwards]">
+          <a href="#contact" class="magnetic-btn group px-8 py-3.5 bg-navy text-white text-sm font-semibold tracking-wide rounded-full hover:bg-navy-800 hover:shadow-lg hover:shadow-navy/20 transition-all duration-300 flex items-center gap-2">
+            Get in touch
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform duration-300">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </a>
+          <a href="#services" class="px-8 py-3.5 bg-transparent text-navy text-sm font-semibold tracking-wide rounded-full border border-navy/15 hover:border-navy/40 hover:bg-navy/[0.03] transition-all duration-300">
+            Our services
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0 animate-[fadeIn_1s_1.5s_ease_forwards]">
+      <div class="w-5 h-8 rounded-full border-2 border-navy/20 flex items-start justify-center p-1">
+        <div class="w-1 h-2 bg-navy/30 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  MARQUEE STRIP                              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="bg-navy py-4 overflow-hidden relative">
+    <div class="marquee-track flex items-center gap-8 whitespace-nowrap">
+      {[...Array(3)].map(() => (
+        <span class="flex items-center gap-8">
+          <span class="text-white/20 text-xs font-bold tracking-[0.3em] uppercase">Web Development</span>
+          <span class="text-blue/40">◆</span>
+          <span class="text-white/20 text-xs font-bold tracking-[0.3em] uppercase">Shopify & E-Commerce</span>
+          <span class="text-blue/40">◆</span>
+          <span class="text-white/20 text-xs font-bold tracking-[0.3em] uppercase">Branding & Design</span>
+          <span class="text-blue/40">◆</span>
+          <span class="text-white/20 text-xs font-bold tracking-[0.3em] uppercase">App Development</span>
+          <span class="text-blue/40">◆</span>
+          <span class="text-white/20 text-xs font-bold tracking-[0.3em] uppercase">SEO & Automation</span>
+          <span class="text-blue/40">◆</span>
+          <span class="text-white/20 text-xs font-bold tracking-[0.3em] uppercase">Growth Systems</span>
+          <span class="text-blue/40">◆</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  SERVICES                                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="services" class="relative bg-navy text-white overflow-hidden">
+    <!-- Decorative gradient orbs -->
+    <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-blue/[0.03] blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-blue/[0.02] blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-32 md:py-40">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-20">
+        <div class="max-w-2xl">
+          <p class="text-blue text-xs font-bold tracking-[0.3em] uppercase mb-4 reveal">Services</p>
+          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight split-words reveal" data-split>
+            Everything you need to grow online
+          </h2>
+        </div>
+        <p class="text-white/40 text-lg leading-relaxed max-w-md reveal">
+          We handle the full stack — from brand identity to production-grade systems that scale.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-px bg-white/[0.06] rounded-2xl overflow-hidden reveal-stagger reveal" id="services-grid">
+        <!-- Web Development -->
+        <div class="group card-glow bg-navy p-10 md:p-12 hover:bg-white/[0.03] transition-all duration-500 reveal-child relative">
+          <span class="absolute top-6 right-8 text-5xl font-extrabold text-white/[0.03] select-none group-hover:text-white/[0.06] transition-colors duration-500">01</span>
+          <div class="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-6 group-hover:bg-blue/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/><path d="M14 4l-4 16"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-blue transition-colors duration-300">Web Development</h3>
+          <p class="text-white/35 text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-300">
+            Custom websites and web apps built for speed, SEO, and conversion. Astro, Next.js, headless CMS.
+          </p>
+        </div>
+
+        <!-- E-Commerce & Shopify -->
+        <div class="group card-glow bg-navy p-10 md:p-12 hover:bg-white/[0.03] transition-all duration-500 reveal-child relative">
+          <span class="absolute top-6 right-8 text-5xl font-extrabold text-white/[0.03] select-none group-hover:text-white/[0.06] transition-colors duration-500">02</span>
+          <div class="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-6 group-hover:bg-blue/20 group-hover:scale-110 group-hover:-rotate-3 transition-all duration-500">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-blue transition-colors duration-300">E-Commerce & Shopify</h3>
+          <p class="text-white/35 text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-300">
+            Shopify stores, custom themes, checkout optimization, and growth strategies that drive revenue.
+          </p>
+        </div>
+
+        <!-- Branding & Design -->
+        <div class="group card-glow bg-navy p-10 md:p-12 hover:bg-white/[0.03] transition-all duration-500 reveal-child relative">
+          <span class="absolute top-6 right-8 text-5xl font-extrabold text-white/[0.03] select-none group-hover:text-white/[0.06] transition-colors duration-500">03</span>
+          <div class="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-6 group-hover:bg-blue/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-blue transition-colors duration-300">Branding & Design</h3>
+          <p class="text-white/35 text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-300">
+            Visual identity, logo systems, UI/UX design, and brand guidelines that make you stand out.
+          </p>
+        </div>
+
+        <!-- App Development -->
+        <div class="group card-glow bg-navy p-10 md:p-12 hover:bg-white/[0.03] transition-all duration-500 reveal-child relative">
+          <span class="absolute top-6 right-8 text-5xl font-extrabold text-white/[0.03] select-none group-hover:text-white/[0.06] transition-colors duration-500">04</span>
+          <div class="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-6 group-hover:bg-blue/20 group-hover:scale-110 group-hover:-rotate-3 transition-all duration-500">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12" y2="18.01"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-blue transition-colors duration-300">App Development</h3>
+          <p class="text-white/35 text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-300">
+            Native and cross-platform mobile apps. From MVP to production — designed to scale.
+          </p>
+        </div>
+
+        <!-- SEO & Automation -->
+        <div class="group card-glow bg-navy p-10 md:p-12 hover:bg-white/[0.03] transition-all duration-500 reveal-child relative">
+          <span class="absolute top-6 right-8 text-5xl font-extrabold text-white/[0.03] select-none group-hover:text-white/[0.06] transition-colors duration-500">05</span>
+          <div class="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-6 group-hover:bg-blue/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="14" cy="12" r="2"/>
+              <circle cx="5" cy="19" r="2"/><line x1="5" y1="5" x2="5" y2="19"/><line x1="5" y1="5" x2="19" y2="5"/><line x1="5" y1="12" x2="14" y2="12"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-blue transition-colors duration-300">SEO & Automation</h3>
+          <p class="text-white/35 text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-300">
+            AI-powered audits, keyword tracking, content pipelines, and technical SEO — running 24/7.
+          </p>
+        </div>
+
+        <!-- Growth Systems -->
+        <div class="group card-glow bg-navy p-10 md:p-12 hover:bg-white/[0.03] transition-all duration-500 reveal-child relative">
+          <span class="absolute top-6 right-8 text-5xl font-extrabold text-white/[0.03] select-none group-hover:text-white/[0.06] transition-colors duration-500">06</span>
+          <div class="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-6 group-hover:bg-blue/20 group-hover:scale-110 group-hover:-rotate-3 transition-all duration-500">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-blue transition-colors duration-300">Growth Systems</h3>
+          <p class="text-white/35 text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-300">
+            End-to-end pipelines connecting data, content, and distribution. Systems that compound results over time.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  ABOUT                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="about" class="relative bg-white overflow-hidden">
+    <!-- Decorative dot pattern -->
+    <div class="absolute top-20 right-10 w-[200px] h-[200px] opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(#0F172A 1.5px, transparent 1.5px); background-size: 20px 20px;"></div>
+    <div class="absolute bottom-20 left-10 w-[150px] h-[150px] opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(#0F172A 1.5px, transparent 1.5px); background-size: 20px 20px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-32 md:py-40">
+      <div class="grid md:grid-cols-2 gap-20 items-center">
+        <div>
+          <p class="text-blue text-xs font-bold tracking-[0.3em] uppercase mb-4 reveal">About</p>
+          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-navy leading-tight mb-8 split-words reveal" data-split>
+            Strategy first. Then we build.
+          </h2>
+          <div class="space-y-5">
+            <p class="text-navy-400 text-lg leading-relaxed reveal">
+              Ferrarix is a digital agency that combines design, engineering, and automation into a single, focused team. We work with startups, e-commerce brands, and growing companies.
+            </p>
+            <p class="text-navy-400 text-lg leading-relaxed reveal">
+              Every project starts with understanding your business. Then we design, build, and launch — with systems in place that keep growing after handoff.
+            </p>
+          </div>
+          <div class="mt-10 reveal">
+            <a href="#process" class="group text-blue text-sm font-semibold flex items-center gap-2 hover:gap-3 transition-all duration-300">
+              See how we work
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform duration-300">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats grid + Chart -->
+        <div class="space-y-5">
+          <div class="grid grid-cols-2 gap-5">
+            <div class="bg-gradient-to-br from-navy/[0.04] to-navy/[0.02] rounded-2xl p-8 border border-navy/[0.04] hover:border-navy/[0.08] hover:shadow-lg hover:shadow-navy/[0.03] transition-all duration-500 reveal-scale reveal">
+              <p class="text-4xl md:text-5xl font-extrabold text-navy mb-2 counter-value">
+                <AnimatedCounter client:visible target={50} suffix="+" duration={2000} />
+              </p>
+              <p class="text-navy-400 text-sm font-medium">Projects delivered</p>
+            </div>
+            <div class="bg-gradient-to-br from-navy/[0.04] to-navy/[0.02] rounded-2xl p-8 border border-navy/[0.04] hover:border-navy/[0.08] hover:shadow-lg hover:shadow-navy/[0.03] transition-all duration-500 reveal-scale reveal">
+              <p class="text-4xl md:text-5xl font-extrabold text-navy mb-2 counter-value">
+                <AnimatedCounter client:visible target={12} suffix="+" duration={1800} />
+              </p>
+              <p class="text-navy-400 text-sm font-medium">Years combined experience</p>
+            </div>
+            <div class="bg-gradient-to-br from-blue/[0.06] to-blue/[0.02] rounded-2xl p-8 border border-blue/[0.06] hover:border-blue/[0.12] hover:shadow-lg hover:shadow-blue/[0.05] transition-all duration-500 reveal-scale reveal">
+              <p class="text-4xl md:text-5xl font-extrabold text-blue mb-2 counter-value">
+                <AnimatedCounter client:visible target={3} suffix="x" duration={1500} />
+              </p>
+              <p class="text-navy-400 text-sm font-medium">Average revenue growth</p>
+            </div>
+            <div class="bg-gradient-to-br from-navy/[0.04] to-navy/[0.02] rounded-2xl p-8 border border-navy/[0.04] hover:border-navy/[0.08] hover:shadow-lg hover:shadow-navy/[0.03] transition-all duration-500 reveal-scale reveal">
+              <p class="text-4xl md:text-5xl font-extrabold text-navy mb-2 counter-value">24/7</p>
+              <p class="text-navy-400 text-sm font-medium">Automated systems running</p>
+            </div>
+          </div>
+
+          <!-- Growth chart -->
+          <div class="bg-gradient-to-br from-navy/[0.03] to-navy/[0.01] rounded-2xl p-6 border border-navy/[0.04] reveal">
+            <div class="flex items-center justify-between mb-4">
+              <p class="text-navy-600 text-xs font-bold tracking-[0.15em] uppercase">Revenue Growth</p>
+              <span class="text-blue text-xs font-semibold flex items-center gap-1">
+                <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 8l3-3 2 2 5-5"/>
+                  <path d="M7 2h4v4"/>
+                </svg>
+                +127%
+              </span>
+            </div>
+            <div class="text-navy">
+              <GrowthChart client:visible />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  HOW WE WORK                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="process" class="relative bg-navy text-white overflow-hidden">
+    <!-- Grid background -->
+    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 80px 80px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-32 md:py-40">
+      <div class="text-center max-w-2xl mx-auto mb-24">
+        <p class="text-blue text-xs font-bold tracking-[0.3em] uppercase mb-4 reveal">Process</p>
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-6 split-words reveal" data-split>
+          How we work
+        </h2>
+        <p class="text-white/40 text-lg leading-relaxed reveal">
+          A clear, repeatable process that gets from idea to launch — and beyond.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative" id="process-steps">
+        <!-- Animated connector line -->
+        <div class="hidden md:block absolute top-[72px] left-[calc(16.67%+72px)] right-[calc(16.67%+72px)] h-px overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-blue/30 via-white/15 to-blue/30 process-line" style="transform: scaleX(0); transform-origin: left;"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="group relative text-center process-step reveal">
+          <div class="relative mx-auto w-36 h-36 rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.01] border border-white/[0.06] flex items-center justify-center mb-10 group-hover:border-blue/20 group-hover:from-blue/[0.06] transition-all duration-500">
+            <span class="text-4xl font-extrabold text-blue/80 group-hover:text-blue transition-colors duration-300">01</span>
+            <!-- Pulsing dot -->
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2">
+              <div class="w-6 h-6 rounded-full bg-navy border-2 border-blue/30 group-hover:border-blue transition-all duration-300 relative flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-blue/50 group-hover:bg-blue transition-colors duration-300"></div>
+                <div class="absolute inset-0 rounded-full border border-blue/20 pulse-ring"></div>
+              </div>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Discover</h3>
+          <p class="text-white/35 text-sm leading-relaxed max-w-xs mx-auto group-hover:text-white/50 transition-colors duration-300">
+            We learn your business, goals, and audience. Research and strategy come first — so everything we build has a clear purpose.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="group relative text-center process-step reveal">
+          <div class="relative mx-auto w-36 h-36 rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.01] border border-white/[0.06] flex items-center justify-center mb-10 group-hover:border-blue/20 group-hover:from-blue/[0.06] transition-all duration-500">
+            <span class="text-4xl font-extrabold text-blue/80 group-hover:text-blue transition-colors duration-300">02</span>
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2">
+              <div class="w-6 h-6 rounded-full bg-navy border-2 border-blue/30 group-hover:border-blue transition-all duration-300 relative flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-blue/50 group-hover:bg-blue transition-colors duration-300"></div>
+                <div class="absolute inset-0 rounded-full border border-blue/20 pulse-ring" style="animation-delay: 0.7s;"></div>
+              </div>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Build</h3>
+          <p class="text-white/35 text-sm leading-relaxed max-w-xs mx-auto group-hover:text-white/50 transition-colors duration-300">
+            Design and development in fast, focused iterations. You see real progress weekly — not just wireframes.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="group relative text-center process-step reveal">
+          <div class="relative mx-auto w-36 h-36 rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.01] border border-white/[0.06] flex items-center justify-center mb-10 group-hover:border-blue/20 group-hover:from-blue/[0.06] transition-all duration-500">
+            <span class="text-4xl font-extrabold text-blue/80 group-hover:text-blue transition-colors duration-300">03</span>
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2">
+              <div class="w-6 h-6 rounded-full bg-navy border-2 border-blue/30 group-hover:border-blue transition-all duration-300 relative flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-blue/50 group-hover:bg-blue transition-colors duration-300"></div>
+                <div class="absolute inset-0 rounded-full border border-blue/20 pulse-ring" style="animation-delay: 1.4s;"></div>
+              </div>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Grow</h3>
+          <p class="text-white/35 text-sm leading-relaxed max-w-xs mx-auto group-hover:text-white/50 transition-colors duration-300">
+            Launch, optimize, automate. We set up systems that keep working long after handoff — so growth doesn't stop.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  CONTACT                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="contact" class="relative bg-white overflow-hidden">
+    <!-- Decorative elements -->
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-navy/10 to-transparent"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/[0.02] blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-32 md:py-40">
+      <div class="grid md:grid-cols-5 gap-16 items-center">
+        <!-- Radar chart decoration (left) -->
+        <div class="hidden md:flex md:col-span-2 justify-center reveal-scale reveal">
+          <div class="text-navy/60">
+            <RadarChart client:visible />
+          </div>
+        </div>
+
+        <!-- CTA content (right) -->
+        <div class="md:col-span-3 text-center md:text-left">
+          <p class="text-blue text-xs font-bold tracking-[0.3em] uppercase mb-4 reveal">Contact</p>
+          <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight text-navy leading-tight mb-6 reveal">
+            Let's build something
+          </h2>
+          <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-8 reveal" style="transition-delay: 0.15s;">
+            <span class="text-shimmer">together</span>
+          </h2>
+          <p class="text-navy-400 text-lg max-w-lg mb-4 reveal">
+            Whether it's a new brand, a Shopify store, a web app, or an automation system — we'd love to hear about it.
+          </p>
+          <p class="text-navy-400/50 text-base max-w-md mb-10 reveal">
+            Tell us about your project. We'll get back to you within 24 hours.
+          </p>
+          <div class="reveal">
+            <a href="mailto:hello@ferrarix.agency" id="contact-cta" class="magnetic-btn group inline-flex items-center gap-3 px-10 py-4 bg-navy text-white text-sm font-semibold tracking-wide rounded-full hover:bg-navy-800 hover:shadow-xl hover:shadow-navy/20 transition-all duration-300">
+              hello@ferrarix.agency
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform duration-300">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  FOOTER                                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer class="bg-navy border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-12">
+        <div class="flex items-center gap-3">
+          <Logo variant="light" size={28} />
+          <span class="text-white/60 text-sm font-bold tracking-[0.15em] uppercase">Ferrarix</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-8">
+          <a href="#services" class="footer-link text-white/30 text-sm font-medium hover:text-white/60 transition-colors duration-300">Services</a>
+          <a href="#about" class="footer-link text-white/30 text-sm font-medium hover:text-white/60 transition-colors duration-300">About</a>
+          <a href="#process" class="footer-link text-white/30 text-sm font-medium hover:text-white/60 transition-colors duration-300">Process</a>
+          <a href="#contact" class="footer-link text-white/30 text-sm font-medium hover:text-white/60 transition-colors duration-300">Contact</a>
+        </div>
+      </div>
+      <div class="footer-divider h-px bg-white/[0.04] mb-8 origin-left" style="transform: scaleX(0);"></div>
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <p class="text-white/15 text-xs">
+          &copy; 2025 Ferrarix. All rights reserved.
+        </p>
+        <a href="mailto:hello@ferrarix.agency" class="footer-link text-white/20 text-xs hover:text-white/40 transition-colors duration-300">
+          hello@ferrarix.agency
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</Layout>
+
+<script>
+  // ═══════════════════════════════════════════
+  //  SCROLL REVEAL OBSERVER
+  // ═══════════════════════════════════════════
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach((el) => {
+    revealObserver.observe(el);
+  });
+
+
+  // ═══════════════════════════════════════════
+  //  WORD-BY-WORD TEXT SPLIT
+  // ═══════════════════════════════════════════
+  document.querySelectorAll('[data-split]').forEach((el) => {
+    const text = el.textContent!.trim();
+    const words = text.split(/\s+/);
+    el.innerHTML = words.map((word, i) =>
+      `<span class="word" style="--word-delay: ${i * 0.07}s"><span class="word-inner" style="transition-delay: var(--word-delay)">${word}</span></span>`
+    ).join(' ');
+    el.classList.add('split-words');
+  });
+
+
+  // ═══════════════════════════════════════════
+  //  PROCESS LINE ANIMATION
+  // ═══════════════════════════════════════════
+  const processLine = document.querySelector('.process-line') as HTMLElement;
+  if (processLine) {
+    const processObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          processLine.style.transition = 'transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s';
+          processLine.style.transform = 'scaleX(1)';
+        }
+      },
+      { threshold: 0.2 }
+    );
+    processObserver.observe(processLine.parentElement!);
+  }
+
+
+  // ═══════════════════════════════════════════
+  //  FOOTER DIVIDER ANIMATION
+  // ═══════════════════════════════════════════
+  const footerDivider = document.querySelector('.footer-divider') as HTMLElement;
+  if (footerDivider) {
+    const footerObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          footerDivider.style.transition = 'transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)';
+          footerDivider.style.transform = 'scaleX(1)';
+        }
+      },
+      { threshold: 0.1 }
+    );
+    footerObserver.observe(footerDivider);
+  }
+
+
+  // ═══════════════════════════════════════════
+  //  CARD GLOW TRACKING (mouse position)
+  // ═══════════════════════════════════════════
+  document.querySelectorAll('.card-glow').forEach((card) => {
+    card.addEventListener('mousemove', (e: Event) => {
+      const el = card as HTMLElement;
+      const rect = el.getBoundingClientRect();
+      const mouseEvent = e as MouseEvent;
+      const x = ((mouseEvent.clientX - rect.left) / rect.width) * 100;
+      const y = ((mouseEvent.clientY - rect.top) / rect.height) * 100;
+      el.style.setProperty('--mouse-x', `${x}%`);
+      el.style.setProperty('--mouse-y', `${y}%`);
+    });
+  });
+
+
+  // ═══════════════════════════════════════════
+  //  MAGNETIC BUTTON HOVER
+  // ═══════════════════════════════════════════
+  document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+    const el = btn as HTMLElement;
+
+    el.addEventListener('mousemove', (e: Event) => {
+      const mouseEvent = e as MouseEvent;
+      const rect = el.getBoundingClientRect();
+      const x = mouseEvent.clientX - rect.left - rect.width / 2;
+      const y = mouseEvent.clientY - rect.top - rect.height / 2;
+      el.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'translate(0, 0)';
+    });
+  });
+</script>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  size?: number;
+}
+const { variant = 'dark', size = 32 } = Astro.props;
+const fill = variant === 'dark' ? '#0F172A' : 'white';
+const bg = variant === 'dark' ? 'white' : '#0F172A';
+---
+
+<svg viewBox="0 0 240 240" width={size} height={size} xmlns="http://www.w3.org/2000/svg">
+  <circle cx="120" cy="120" r="110" fill={bg}/>
+  <line x1="76" y1="56" x2="76" y2="184" stroke={fill} stroke-width="7" stroke-linecap="round"/>
+  <line x1="76" y1="56" x2="164" y2="56" stroke={fill} stroke-width="7" stroke-linecap="round"/>
+  <line x1="76" y1="116" x2="140" y2="116" stroke={fill} stroke-width="7" stroke-linecap="round"/>
+  <circle cx="76" cy="56" r="11" fill={fill}/>
+  <circle cx="164" cy="56" r="11" fill={fill}/>
+  <circle cx="76" cy="116" r="11" fill={fill}/>
+  <circle cx="140" cy="116" r="11" fill={fill}/>
+  <circle cx="76" cy="184" r="11" fill={fill}/>
+</svg>
